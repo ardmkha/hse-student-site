@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="240" height="82" viewBox="0 0 240 82">
+  <rect x="1" y="1" width="238" height="80" fill="#fff" stroke="#516477"/>
+  <g font-family="sans-serif" font-size="14" fill="#222">
+    <text x="10" y="23" font-weight="bold">Что посмотреть в расписании</text>
+    <text x="10" y="46">Время и корпус первой пары</text>
+    <text x="10" y="66">Номера аудиторий</text>
+  </g>
+</svg>

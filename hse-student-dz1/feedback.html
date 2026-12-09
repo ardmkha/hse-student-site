@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Обратная связь | Я — студент ВШЭ</title>
+  <base href="./">
+  <link rel="icon" href="assets/campus-small.jpg" type="image/jpeg">
+  <script src="script.js"></script>
+</head>
+<body>
+  <header>
+    <h1>Обратная связь</h1>
+    <nav aria-label="Основная навигация">
+      <a href="index.html">Главная</a> |
+      <a href="feedback.html" aria-current="page">Обратная связь</a>
+    </nav>
+  </header>
+
+  <main>
+    <section>
+      <h2>Написать мне</h2>
+      <p>Здесь можно задать вопрос об учёбе или оставить замечание по странице.</p>
+      <p><small>Сообщения в этой форме остаются в браузере.</small></p>
+
+      <form id="feedback-form" action="feedback.html" method="post">
+        <fieldset>
+          <legend>О тебе</legend>
+          <p>
+            <label for="name">Имя</label><br>
+            <input id="name" name="name" autocomplete="given-name" required>
+          </p>
+          <p>
+            <label for="email">Почта для ответа</label><br>
+            <input id="email" name="email" type="email" autocomplete="email">
+          </p>
+          <p>
+            Кто ты?<br>
+            <label><input type="radio" name="role" value="student"> Студент</label>
+            <label><input type="radio" name="role" value="applicant"> Абитуриент</label>
+            <label><input type="radio" name="role" value="other"> Другой вариант</label>
+          </p>
+        </fieldset>
+
+        <fieldset>
+          <legend>Сообщение</legend>
+          <p>
+            <label for="category">О чём пишешь?</label><br>
+            <select id="category" name="category" required>
+              <option value="">Выбери вариант</option>
+              <optgroup label="Учёба">
+                <option value="study">Пары и расписание</option>
+                <option value="student-life">Студенческая жизнь</option>
+              </optgroup>
+              <optgroup label="Сайт">
+                <option value="idea">Предложение</option>
+                <option value="error">Замечание</option>
+              </optgroup>
+            </select>
+          </p>
+          <p>
+            <label for="topic">Тема</label><br>
+            <input id="topic" name="topic" list="topics">
+            <datalist id="topics">
+              <option value="Подготовка к парам">
+              <option value="Студенческие мероприятия">
+              <option value="Расписание">
+            </datalist>
+          </p>
+          <p>
+            <label for="message">Текст сообщения</label><br>
+            <textarea id="message" name="message" rows="5" cols="28" required></textarea>
+          </p>
+          <p>
+            <label><input type="checkbox" name="reply"> Хочу получить ответ</label>
+          </p>
+        </fieldset>
+
+        <p>
+          <button type="submit" id="check-form" disabled>Проверить</button>
+          <button type="reset">Очистить</button>
+          <button type="button" id="show-help" hidden>Подсказка</button>
+        </p>
+        <output id="form-status" for="name email category message"></output>
+      </form>
+
+      <noscript><p>Для проверки формы включи JavaScript.</p></noscript>
+
+      <dialog id="form-help" aria-labelledby="help-title">
+        <h3 id="help-title">Подсказка</h3>
+        <p>В поле «Тема» можно выбрать вариант из списка или написать свой.</p>
+        <form method="dialog">
+          <button>Закрыть</button>
+        </form>
+      </dialog>
+    </section>
+  </main>
+
+  <footer>
+    <hr>
+    <p>Заметки об учёбе в ВШЭ<br><a href="index.html">На главную</a></p>
+  </footer>
+</body>
+</html>

@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Я — студент ВШЭ</title>
+  <base href="./">
+  <link rel="icon" href="assets/campus-small.jpg" type="image/jpeg">
+  <style></style>
+  <script src="script.js"></script>
+</head>
+<body>
+  <header>
+    <h1>Я — студент ВШЭ</h1>
+    <nav aria-label="Основная навигация">
+      <a href="index.html" aria-current="page">Главная</a> |
+      <a href="feedback.html">Обратная связь</a>
+    </nav>
+  </header>
+
+  <main>
+    <article>
+      <section id="study">
+        <h2>Учёба в Вышке</h2>
+        <p>Учебная неделя состоит из лекций, семинаров и практических занятий. На лекциях знакомятся с новой темой, а на <strong>семинарах</strong> разбирают примеры и задают вопросы.</p>
+        <p>Некоторые задания выполняются в группе. Обычно работу делят на части, а потом собирают общий результат и обсуждают его на занятии.</p>
+        <figure>
+          <picture>
+            <source media="(min-width: 620px)" srcset="assets/campus.jpg" width="500" height="333">
+            <img src="assets/campus-small.jpg" width="240" height="160" alt="Здание ВШЭ с колоннами и стеклянным куполом">
+          </picture>
+          <figcaption>Один из корпусов НИУ ВШЭ</figcaption>
+        </figure>
+      </section>
+
+      <section id="classes">
+        <h2>Пример учебного дня</h2>
+        <table>
+          <caption>Понедельник</caption>
+          <colgroup>
+            <col class="class-time">
+            <col span="2">
+          </colgroup>
+          <thead>
+            <tr>
+              <th scope="col">Начало</th>
+              <th scope="col">Занятие</th>
+              <th scope="col">Материалы</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><time datetime="10:30">10:30</time></td>
+              <td>Лекция</td>
+              <td>Тетрадь</td>
+            </tr>
+            <tr>
+              <td><time datetime="12:10">12:10</time></td>
+              <td>Семинар</td>
+              <td>Конспект</td>
+            </tr>
+            <tr>
+              <td><time datetime="15:10">15:10</time></td>
+              <td>Практика</td>
+              <td>Ноутбук</td>
+            </tr>
+          </tbody>
+          <tfoot>
+            <tr>
+              <th scope="row" colspan="2">Всего пар</th>
+              <td><data value="3">3</data></td>
+            </tr>
+          </tfoot>
+        </table>
+
+        <canvas id="class-timeline" width="240" height="35" aria-label="Схема расписания: три пары, длинный перерыв перед третьей" role="img" hidden>
+          Перед третьей парой есть длинный перерыв.
+        </canvas>
+
+        <h3>Подготовка к семинару</h3>
+        <h4>Конспект</h4>
+        <p>Перед парой можно просмотреть прошлую тему и отметить <mark>вопросы к семинару</mark>.</p>
+        <h5>Разбор задачи</h5>
+        <p>Если задача сложная, помогает похожий пример из конспекта. По нему проще понять, с чего начать.</p>
+        <h6>Перед сдачей</h6>
+        <ol>
+          <li>Сверить решение с условием.</li>
+          <li>Проверить, понятно ли, откуда взялся ответ.</li>
+        </ol>
+      </section>
+
+      <aside>
+        <h2>Между парами</h2>
+        <p>В короткий перерыв можно перекусить. Если есть <em>окно</em> подольше, можно заглянуть в библиотеку или начать следующее задание.</p>
+        <dl>
+          <dt>Окно</dt>
+          <dd>Свободное время между занятиями.</dd>
+          <dt>Дедлайн</dt>
+          <dd>Последний день, когда можно сдать работу.</dd>
+        </dl>
+        <details>
+          <summary>Что проверить перед выходом</summary>
+          <ul>
+            <li>Во сколько начинается первая пара.</li>
+            <li>В каком корпусе будут занятия.</li>
+          </ul>
+          <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true">
+            <path d="M3 8l3 3 7-7" fill="none" stroke="currentColor" stroke-width="2"></path>
+          </svg>
+          <span>Короткие памятки</span>
+          <div>
+            <object data="assets/bag.svg" type="image/svg+xml" width="240" height="82" aria-label="Что взять с собой">
+              <param name="src" value="assets/bag.svg">
+              <a href="assets/bag.svg">Что взять с собой</a>
+            </object>
+            <embed src="assets/schedule-note.svg" type="image/svg+xml" width="240" height="82" title="Что посмотреть в расписании">
+          </div>
+        </details>
+      </aside>
+
+      <section id="university">
+        <h2>Короткое видео о Вышке</h2>
+        <p>В ролике показывают, где на сайте НИУ ВШЭ найти информацию об университете.</p>
+        <video controls playsinline preload="metadata" width="300" height="169" aria-label="Об университете">
+          <source src="https://hrd.hse.ru/mirror/pubs/share/803968916.mp4" type="video/mp4">
+          <track kind="chapters" src="assets/university.vtt" srclang="ru" label="Разделы видео" default>
+        </video>
+        <p><small><a href="https://hrd.hse.ru/reserve">Источник — сайт НИУ ВШЭ</a> · <a href="https://hrd.hse.ru/mirror/pubs/share/803968916.mp4">Открыть видео отдельно</a></small></p>
+
+        <details>
+          <summary>Аудио по академическому английскому</summary>
+          <p>Первый выпуск подкаста Центра академического письма ВШЭ о словах, которые часто встречаются в учебных текстах.</p>
+          <audio controls preload="none" aria-label="Первый выпуск подкаста по академическому английскому">
+            <source src="https://www.hse.ru/data/2011/12/09/1259273785/podcast1.mp3" type="audio/mpeg">
+            <a href="https://www.hse.ru/data/2011/12/09/1259273785/podcast1.mp3">Открыть запись</a>
+          </audio>
+          <p><small><a href="https://academics.hse.ru/awc/podcasts">Выпуски и расшифровки</a></small></p>
+        </details>
+      </section>
+
+      <figure>
+        <img src="assets/day.svg" width="240" height="42" usemap="#day" alt="Разделы страницы: учёба, расписание и видео">
+        <map name="day">
+          <area shape="rect" coords="1,1,77,41" href="index.html#study" alt="Учёба в Вышке">
+          <area shape="rect" coords="82,1,158,41" href="index.html#classes" alt="Пример расписания">
+          <area shape="rect" coords="163,1,239,41" href="index.html#university" alt="Видео о Вышке">
+        </map>
+        <figcaption>Быстрые ссылки на разделы страницы</figcaption>
+      </figure>
+    </article>
+  </main>
+
+  <footer>
+    <hr>
+    <p>Заметки об учёбе в ВШЭ<br><a href="feedback.html">Написать мне</a></p>
+  </footer>
+</body>
+</html>
