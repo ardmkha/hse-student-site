@@ -6,6 +6,7 @@
   <title>Я — студент ВШЭ</title>
   <base href="./">
   <link rel="icon" href="assets/campus-small.jpg" type="image/jpeg">
+  <link rel="stylesheet" href="assets/openlayers/ol.css">
   <link rel="stylesheet" href="style.css">
   <style>
     .intro-text p:last-child {
@@ -17,7 +18,8 @@
       background-color: #1d2f47;
     }
   </style>
-  <script src="script.js"></script>
+  <script src="assets/openlayers/ol.js" defer></script>
+  <script src="script.js" defer></script>
 </head>
 <body>
   <header class="site-header">
@@ -25,6 +27,8 @@
       <h1>Я — студент ВШЭ</h1>
       <nav class="site-nav" aria-label="Основная навигация">
         <a href="index.html" aria-current="page">Главная</a>
+        <a href="index.html#campuses">Карта</a>
+        <a href="index.html#chat">Чат</a>
         <a href="feedback.html">Обратная связь</a>
       </nav>
     </div>
@@ -162,6 +166,42 @@
         <figcaption>Быстрые ссылки на разделы страницы</figcaption>
       </figure>
     </article>
+
+    <section id="campuses" class="panel">
+      <h2>Корпуса ВШЭ в Москве</h2>
+      <p>Нажми на метку или выбери корпус под картой.</p>
+      <div id="campus-map" class="campus-map" tabindex="0" role="region" aria-label="Карта корпусов ВШЭ" hidden></div>
+      <div class="campus-buttons" role="group" aria-label="Корпуса">
+        <button type="button" data-lon="37.650169" data-lat="55.754027" data-address="Покровский бульвар, 11" aria-pressed="false" disabled>Покровка</button>
+        <button type="button" data-lon="37.410402" data-lat="55.803309" data-address="Таллинская улица, 34" aria-pressed="false" disabled>МИЭМ</button>
+        <button type="button" data-lon="37.635458" data-lat="55.728423" data-address="Малая Пионерская улица, 12" aria-pressed="false" disabled>Школа дизайна</button>
+      </div>
+      <p id="campus-status" role="status"></p>
+      <p><a href="https://www.hse.ru/buildinghse/list">Все адреса на сайте ВШЭ</a></p>
+      <noscript><p>Для интерактивной карты нужен JavaScript.</p></noscript>
+    </section>
+
+    <section id="chat" class="panel">
+      <h2>Чат с автором</h2>
+      <p>Это пробный чат. Ответы автоматические, сообщения остаются в браузере.</p>
+      <ol id="chat-messages" class="chat-messages" role="log" aria-label="Сообщения в чате" tabindex="0">
+        <li class="chat-message">
+          <strong>Автор</strong>
+          <p>Привет! Можно спросить про расписание, учёбу или корпуса.</p>
+        </li>
+      </ol>
+      <form id="chat-form" action="index.html#chat" method="post">
+        <label for="chat-input">Сообщение</label>
+        <div class="chat-controls">
+          <input type="text" id="chat-input" name="message" autocomplete="off" maxlength="400" required disabled>
+          <button type="submit" id="send-message" disabled>Отправить</button>
+        </div>
+        <p id="chat-status" role="status"></p>
+        <button type="button" id="record-voice" disabled>Записать голосовое</button>
+        <p id="voice-status" role="status"></p>
+      </form>
+      <noscript><p>Для чата нужен JavaScript.</p></noscript>
+    </section>
   </main>
 
   <footer class="site-footer">

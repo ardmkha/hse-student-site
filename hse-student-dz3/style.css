@@ -392,6 +392,89 @@ dialog::backdrop {
   background-color: rgba(25, 57, 88, 0.45);
 }
 
+.campus-map {
+  height: 330px;
+  overflow: hidden;
+  border: 1px solid #d5dfeb;
+  border-radius: 6px;
+  background-color: #e8f0f8;
+}
+
+.campus-buttons,
+.chat-controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 10px 0;
+}
+
+.campus-buttons > button[aria-pressed="true"] {
+  border-color: #23578a;
+  background-color: #e8f0f8;
+  color: #193958;
+}
+
+#campus-status,
+#chat-status,
+#voice-status {
+  margin: 8px 0;
+  color: #38536c;
+}
+
+#campus-status:empty,
+#chat-status:empty,
+#voice-status:empty {
+  display: none;
+}
+
+.chat-messages {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-height: 100px;
+  max-height: 300px;
+  overflow-y: auto;
+  padding: 10px;
+  border: 1px solid #d5dfeb;
+  border-radius: 6px;
+  background-color: #f8fafc;
+  list-style: none;
+}
+
+.chat-message {
+  align-self: flex-start;
+  max-width: 90%;
+  margin: 0;
+  padding: 7px 10px;
+  border-radius: 5px;
+  background-color: #e8f0f8;
+  overflow-wrap: anywhere;
+}
+
+.chat-message p {
+  margin: 0;
+}
+
+.chat-message audio {
+  display: block;
+  margin-top: 5px;
+}
+
+.own-message {
+  align-self: flex-end;
+  background-color: #dceaf8;
+}
+
+#chat-input {
+  flex: 1 1 190px;
+  min-width: 0;
+  padding: 7px 9px;
+  border: 1px solid #8da1b7;
+  border-radius: 4px;
+  color: inherit;
+  font: inherit;
+}
+
 @media (max-width: 640px) {
   .site-header {
     padding: 17px 0 12px;
@@ -421,5 +504,9 @@ dialog::backdrop {
 
   th, td {
     padding: 5px 6px;
+  }
+
+  .campus-map {
+    height: 270px;
   }
 }
