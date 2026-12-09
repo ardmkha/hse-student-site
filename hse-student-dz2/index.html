@@ -6,37 +6,51 @@
   <title>Я — студент ВШЭ</title>
   <base href="./">
   <link rel="icon" href="assets/campus-small.jpg" type="image/jpeg">
-  <style></style>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    .intro-text p:last-child {
+      margin-bottom: 0;
+    }
+
+    #university video {
+      margin-top: 6px;
+      background-color: #1d2f47;
+    }
+  </style>
   <script src="script.js"></script>
 </head>
 <body>
-  <header>
-    <h1>Я — студент ВШЭ</h1>
-    <nav aria-label="Основная навигация">
-      <a href="index.html" aria-current="page">Главная</a> |
-      <a href="feedback.html">Обратная связь</a>
-    </nav>
+  <header class="site-header">
+    <div class="page">
+      <h1>Я — студент ВШЭ</h1>
+      <nav class="site-nav" aria-label="Основная навигация">
+        <a href="index.html" aria-current="page">Главная</a>
+        <a href="feedback.html">Обратная связь</a>
+      </nav>
+    </div>
   </header>
 
-  <main>
+  <main class="page">
     <article>
-      <section id="study">
-        <h2>Учёба в Вышке</h2>
-        <p>Учебная неделя состоит из лекций, семинаров и практических занятий. На лекциях знакомятся с новой темой, а на <strong>семинарах</strong> разбирают примеры и задают вопросы.</p>
-        <p>Некоторые задания выполняются в группе. Обычно работу делят на части, а потом собирают общий результат и обсуждают его на занятии.</p>
-        <figure>
+      <section id="study" class="panel intro">
+        <div class="intro-text">
+          <h2>Учёба в Вышке</h2>
+          <p>Учебная неделя состоит из лекций, семинаров и практических занятий. На лекциях знакомятся с новой темой, а на <strong>семинарах</strong> разбирают примеры и задают вопросы.</p>
+          <p>Некоторые задания выполняются в группе. Обычно работу делят на части, а потом собирают общий результат и обсуждают его на занятии.</p>
+        </div>
+        <figure class="campus-photo">
           <picture>
             <source media="(min-width: 620px)" srcset="assets/campus.jpg" width="500" height="333">
             <img src="assets/campus-small.jpg" width="240" height="160" alt="Здание ВШЭ с колоннами и стеклянным куполом">
           </picture>
-          <figcaption>Один из корпусов НИУ ВШЭ</figcaption>
+          <figcaption style="font-style: italic;">Один из корпусов НИУ ВШЭ</figcaption>
         </figure>
       </section>
 
-      <section id="classes">
+      <section id="classes" class="panel">
         <h2>Пример учебного дня</h2>
         <table>
-          <caption>Понедельник</caption>
+          <caption style="text-align: left;">Понедельник</caption>
           <colgroup>
             <col class="class-time">
             <col span="2">
@@ -89,7 +103,7 @@
         </ol>
       </section>
 
-      <aside>
+      <aside class="panel study-note">
         <h2>Между парами</h2>
         <p>В короткий перерыв можно перекусить. Если есть <em>окно</em> подольше, можно заглянуть в библиотеку или начать следующее задание.</p>
         <dl>
@@ -108,7 +122,7 @@
             <path d="M3 8l3 3 7-7" fill="none" stroke="currentColor" stroke-width="2"></path>
           </svg>
           <span>Короткие памятки</span>
-          <div>
+          <div class="handouts">
             <object data="assets/bag.svg" type="image/svg+xml" width="240" height="82" aria-label="Что взять с собой">
               <param name="src" value="assets/bag.svg">
               <a href="assets/bag.svg">Что взять с собой</a>
@@ -118,7 +132,7 @@
         </details>
       </aside>
 
-      <section id="university">
+      <section id="university" class="panel">
         <h2>Короткое видео о Вышке</h2>
         <p>В ролике показывают, где на сайте НИУ ВШЭ найти информацию об университете.</p>
         <video controls playsinline preload="metadata" width="300" height="169" aria-label="Об университете">
@@ -138,7 +152,7 @@
         </details>
       </section>
 
-      <figure>
+      <figure class="section-links">
         <img src="assets/day.svg" width="240" height="42" usemap="#day" alt="Разделы страницы: учёба, расписание и видео">
         <map name="day">
           <area shape="rect" coords="1,1,77,41" href="index.html#study" alt="Учёба в Вышке">
@@ -150,9 +164,11 @@
     </article>
   </main>
 
-  <footer>
-    <hr>
-    <p>Заметки об учёбе в ВШЭ<br><a href="feedback.html">Написать мне</a></p>
+  <footer class="site-footer">
+    <div class="page">
+      <hr>
+      <p>Заметки об учёбе в ВШЭ<br><a href="feedback.html">Написать мне</a></p>
+    </div>
   </footer>
 </body>
 </html>

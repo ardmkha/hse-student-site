@@ -6,22 +6,36 @@
   <title>Обратная связь | Я — студент ВШЭ</title>
   <base href="./">
   <link rel="icon" href="assets/campus-small.jpg" type="image/jpeg">
+  <link rel="stylesheet" href="style.css">
+  <style>
+    .feedback-intro {
+      max-width: 34em;
+      margin-bottom: 6px;
+    }
+
+    #form-help p {
+      margin-bottom: 16px;
+      line-height: 1.5;
+    }
+  </style>
   <script src="script.js"></script>
 </head>
 <body>
-  <header>
-    <h1>Обратная связь</h1>
-    <nav aria-label="Основная навигация">
-      <a href="index.html">Главная</a> |
-      <a href="feedback.html" aria-current="page">Обратная связь</a>
-    </nav>
+  <header class="site-header">
+    <div class="page">
+      <h1>Обратная связь</h1>
+      <nav class="site-nav" aria-label="Основная навигация">
+        <a href="index.html">Главная</a>
+        <a href="feedback.html" aria-current="page">Обратная связь</a>
+      </nav>
+    </div>
   </header>
 
-  <main>
-    <section>
+  <main class="page">
+    <section class="panel feedback">
       <h2>Написать мне</h2>
-      <p>Здесь можно задать вопрос об учёбе или оставить замечание по странице.</p>
-      <p><small>Сообщения в этой форме остаются в браузере.</small></p>
+      <p class="feedback-intro">Здесь можно задать вопрос об учёбе или оставить замечание по странице.</p>
+      <p style="color: #506078;"><small>Сообщения в этой форме остаются в браузере.</small></p>
 
       <form id="feedback-form" action="feedback.html" method="post">
         <fieldset>
@@ -34,12 +48,14 @@
             <label for="email">Почта для ответа</label><br>
             <input id="email" name="email" type="email" autocomplete="email">
           </p>
-          <p>
-            Кто ты?<br>
-            <label><input type="radio" name="role" value="student"> Студент</label>
-            <label><input type="radio" name="role" value="applicant"> Абитуриент</label>
-            <label><input type="radio" name="role" value="other"> Другой вариант</label>
-          </p>
+          <div class="role-options">
+            <p>Кто ты?</p>
+            <div class="choices">
+              <label><input type="radio" name="role" value="student"> Студент</label>
+              <label><input type="radio" name="role" value="applicant"> Абитуриент</label>
+              <label><input type="radio" name="role" value="other"> Другой вариант</label>
+            </div>
+          </div>
         </fieldset>
 
         <fieldset>
@@ -76,12 +92,12 @@
           </p>
         </fieldset>
 
-        <p>
+        <p class="form-actions">
           <button type="submit" id="check-form" disabled>Проверить</button>
           <button type="reset">Очистить</button>
           <button type="button" id="show-help" hidden>Подсказка</button>
         </p>
-        <output id="form-status" for="name email category message"></output>
+        <output id="form-status" for="name email category message" style="font-weight: 600;"></output>
       </form>
 
       <noscript><p>Для проверки формы включи JavaScript.</p></noscript>
@@ -96,9 +112,11 @@
     </section>
   </main>
 
-  <footer>
-    <hr>
-    <p>Заметки об учёбе в ВШЭ<br><a href="index.html">На главную</a></p>
+  <footer class="site-footer">
+    <div class="page">
+      <hr>
+      <p>Заметки об учёбе в ВШЭ<br><a href="index.html">На главную</a></p>
+    </div>
   </footer>
 </body>
 </html>
